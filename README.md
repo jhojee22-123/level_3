@@ -28,15 +28,27 @@
     * 객체의 속성 읽기
     * `a.href;`
     * `video.src;`, `video.autoplay;`
+    * `span.textContent;` //span태그 안 내용을 읽는다.<span>내용</span>
+    * `input.value;` //value는 input전용속성으로 다른 태그에 사용불가
 * `객체.속성 = '값';`
     * 객체의 속성 값을 대입한다
     * 대입 시 기존값이 있으면? 기존값 자동제거되고 새로운 값 대입
     * `a.href = './reset.css';`
     * `video.src = './dog.mp4'`
     * `video.autoplay = 0;`
+    * `<span>0</span>` //span의 내용 0을 -> 1로 변경
+        * `span.textContent =1;` //span원래 내용은 제거하고 1 새로 대입
+        * `span.textContent =span.textContent+1;` // 기존내용에 +1 대입
+    * `<input type="text" value="1">` //input의 내용 1 -> 2로 변경
+        * `input.value=2;` //input 원래 내용1을 제거하고 새로 2 대입
+        * `input.value =input.value +2을` // 기존 input의 값에 +2 대입
 * `객체.함수();`
     * 객체를 실행한다.
     * `객체.함수() = '값';` (X)
+* `이벤트="함수();"`
+    * 이벤트 동작 시 특정 함수를 실행한다.
+    * `<태그 onclick="func1();">`
+    * 위 작성 전 준비사항 : `function func1(){반복실행명령}` //함수생성
 ## DOM(document object model)
 ### JS에서 제어하고 싶은 HTML요소가 있을 경우 순서
 1. 제어하고 싶은 HTML대상 수와 클래스, id 등 확인
@@ -62,3 +74,21 @@
     `position:absolute; left right top bottom 등의 위치좌표 추가작성`
 `}`
 * after, before가 적용된 부모 선택자에 `position:relative` 기준잡기
+# form태그
+## form태그와 action, method
+* form [사용자의 입력데이터를 전송하기 위해] 하나로 묶어주는 태그 / [검색, 데이터, 회원가입 등 특정 주제로 묶여있는 태그]
+action : [데이터를 전송할 주소] /[그룹에 작성 또는 선택된 사용자 정보를 전달하는 서버 주소]
+method [전송방식?] / [데이터를 보내는 전송방식(get, post(보안))]
+## input태그와 type
+* input : 사용자가 작성가능한 박스 태그 /[사용자가 입력, 선택할 때 작성하는 시작 태그(type 필수)]
+* type : **작성 종류에 따라** 형태의 종류 [필수속성]
+## name속성
+* input 태그를 구별하기 위한 이름/[action으로 저장된 사이트서버 위치에 사용자가 입력한 데이터를 전송할 때 구분하는 데이터 명칭]
+* [이름 tom, 아이디 tom 값만 보고 구분을 정확히 못하는 경우 name 필수]
+* [userName => tom, userId => `name="userName"`]
+* [선택양식에서는 name 의미를 그룹명으로 사용, 위 작성 내용은 입력양식 해당]
+## value
+* 입력양칭 : 처음부터 입력된 초기값 (쇼핑몰의 수량 1)
+* 선택양식 : 위 name처럼 데이터 구분명칭
+## id, class
+* id 단일한 고유 이름 class 재사용 가능한 이름/ [js, css에서 구분하기 위한 디자인 또는 동적 프로그래밍 용도 이름]
