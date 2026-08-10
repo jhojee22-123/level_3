@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+    <title>넘친 텍트스 말줄임(...) 처리</title>
+    <link rel="stylesheet" href="./styles/reset.css">
+    <style>
+        /* 내부 스크립트 작성위치 */
+        section {
+            width:350px; background-color:rgba(255,255,0,0.3);
+            padding:10px;
+        }
+        section p:nth-child(1) {
+            /* 자동줄바꿈막기->영역을 나간 글자 숨기기-> 말줄임(...)처리 */
+            white-space:nowrap;
+            overflow:hidden;
+            text-overflow:ellipsis;
+        }
+        section p:nth-child(2) {
+            /* 여러줄 말줄임(...)처리법 */
+            /* 몇번째줄부터 설정 -> 수평or 수직방향 -> 한줄 옵션 동일 */
+            -webkit-line-clamp:3; /* 3줄 이상일 때 */
+            -webkit-box-orient:vertical; /* 글자수직방향 */
+            display:-webkit-box; /* 위 속성에 필요한 준비물 */
+            overflow:hidden;
+        }
+    </style>
+</head>
+<body>
+    <h1>프로젝트 리디자인 대상 결정 후 진행 순서</h1>
+    <section>
+        <p>1. 기획 및 와이어프레임(**메인p1** + 서브p1~2) `8H`</p>
+        <p>2. UI 디자인 프로토타입 `12~16H` UI 디자인 프로토타입 `12~16H` UI 디자인 프로토타입 `12~16H` UI 디자인 프로토타입 `12~16H` UI 디자인 프로토타입 `12~16H`</p>
+        <p>3. 퍼블리싱/구현 `16~24H`</p>
+    </section>
+</body>
+</html>
